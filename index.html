@@ -1,250 +1,1645 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/svg+xml" href="/images/appwrite.svg" />
-  <title>Appwrite + Javascript </title>
-  <link rel="stylesheet" href="./style/app.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin />
-  <link
-          href="https://fonts.googleapis.com/css2?family=Fira+Code&family=Inter:opsz,wght@14..32,100..900&family=Poppins:wght@300;400&display=swap"
-          rel="stylesheet"
-  />
-  <link rel="icon" type="image/svg+xml" href="/appwrite.svg" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DIRA · Document Reference Log</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* ── same styles as original ── */
+  :root {
+    --navy: #0F2444;
+    --navy-2: #16305C;
+    --blue: #2D6CDF;
+    --blue-light: #EAF1FE;
+    --cyan: #06B6D4;
+    --purple: #7C3AAE;
+    --purple-light: #F4EEFB;
+    --bg: #F6F8FC;
+    --card: #FFFFFF;
+    --border: #E3E8F1;
+    --text: #16213A;
+    --text-mute: #5B6B87;
+    --text-faint: #93A0B8;
+    --green: #16A34A;
+    --green-light: #EAF9EF;
+    --red: #DC2626;
+    --red-light: #FDECEC;
+    --amber: #B45309;
+    --amber-light: #FEF3E2;
+    --gray: #64748B;
+    --gray-light: #EEF1F6;
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(15, 36, 68, .04), 0 4px 16px rgba(15, 36, 68, .06);
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  a { color: inherit; }
+  button { font-family: inherit; }
+  ::selection { background: var(--blue-light); }
+  #app { min-height: 100vh; display: none; }
+  #app.visible { display: block; }
+  .hidden { display: none !important; }
+  .topbar {
+    background: var(--navy);
+    color: #fff;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 2px 12px rgba(15, 36, 68, .18);
+  }
+  .brandmark {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    flex: none;
+    background: linear-gradient(135deg, #0B1A33 0%, #123A78 45%, var(--cyan) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-weight: 700;
+    color: #fff;
+    font-size: 15px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15);
+  }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+  .brand-text b { font-weight: 700; font-size: 14.5px; letter-spacing: .2px; }
+  .brand-text span { font-size: 11px; color: #B9C6E3; font-weight: 500; }
+  .topbar-spacer { flex: 1; }
+  .topbar-search {
+    position: relative;
+    width: 280px;
+    max-width: 38vw;
+  }
+  .topbar-search input {
+    width: 100%;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.14);
+    color: #fff;
+    border-radius: 8px;
+    padding: 8px 12px 8px 32px;
+    font-size: 13.5px;
+    outline: none;
+  }
+  .topbar-search input::placeholder { color: #93A5C9; }
+  .topbar-search input:focus {
+    background: rgba(255,255,255,.14);
+    border-color: rgba(255,255,255,.3);
+  }
+  .topbar-search svg {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    opacity: .6;
+  }
+  .tab-nav { display: flex; gap: 2px; }
+  .tab-btn {
+    background: none;
+    border: none;
+    color: #B9C6E3;
+    padding: 9px 14px;
+    border-radius: 7px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .15s;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,.08); color: #fff; }
+  .tab-btn.active { background: rgba(255,255,255,.14); color: #fff; }
+  .tab-btn.admin-tab { color: #E7D6FF; }
+  .tab-btn.admin-tab.active { background: rgba(124,58,174,.35); }
+  .user-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px 6px 6px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.08);
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,.1);
+  }
+  .user-avatar {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    flex: none;
+  }
+  .user-chip .uname { font-size: 12.5px; font-weight: 600; color: #fff; }
+  .user-chip .urole { font-size: 10.5px; color: #9FB0D1; }
+  .user-menu {
+    position: absolute;
+    top: 56px;
+    right: 20px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    width: 220px;
+    padding: 6px;
+    display: none;
+    z-index: 50;
+  }
+  .user-menu.open { display: block; }
+  .user-menu .mi { padding: 9px 10px; border-radius: 7px; font-size: 13px; cursor: pointer; color: var(--text); }
+  .user-menu .mi:hover { background: var(--bg); }
+  .user-menu .mi.danger { color: var(--red); }
+  .user-menu .mi-sub { font-size: 11px; color: var(--text-faint); padding: 6px 10px 2px; }
+  main.view { max-width: 1180px; margin: 0 auto; padding: 26px 20px 60px; }
+  .view-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .view-head h1 { font-size: 20px; font-weight: 800; margin: 0 0 3px; letter-spacing: -.2px; }
+  .view-head p { margin: 0; color: var(--text-mute); font-size: 13.5px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 15px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .15s;
+    white-space: nowrap;
+  }
+  .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 1px 2px rgba(45,108,223,.3); }
+  .btn-primary:hover { background: #255bc4; }
+  .btn-secondary { background: #fff; color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover { background: var(--bg); }
+  .btn-ghost { background: transparent; color: var(--text-mute); }
+  .btn-ghost:hover { background: var(--bg); color: var(--text); }
+  .btn-danger { background: var(--red-light); color: var(--red); }
+  .btn-danger:hover { background: #fbdada; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn svg { width: 15px; height: 15px; flex: none; }
+  .btn-sm { padding: 6px 10px; font-size: 12.5px; border-radius: 7px; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  select, .input, textarea {
+    font-family: inherit;
+    font-size: 13.5px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 11px;
+    background: #fff;
+    color: var(--text);
+    outline: none;
+    transition: .15s;
+  }
+  select:focus, .input:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-light); }
+  select { cursor: pointer; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; }
+  thead th {
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--text-faint);
+    font-weight: 700;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    background: #FAFBFD;
+    white-space: nowrap;
+  }
+  tbody td { padding: 12px 14px; border-bottom: 1px solid #EEF1F6; font-size: 13.5px; vertical-align: middle; }
+  tbody tr { cursor: pointer; transition: .1s; }
+  tbody tr:hover { background: #FAFBFE; }
+  tbody tr:last-child td { border-bottom: none; }
+  .ref-chip {
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--navy);
+    background: linear-gradient(#fff,#fff) padding-box, linear-gradient(120deg,var(--cyan),var(--blue)) border-box;
+    border: 1.4px solid transparent;
+    border-radius: 6px;
+    padding: 4px 8px;
+    display: inline-block;
+    letter-spacing: .2px;
+  }
+  .recipient-cell b { font-weight: 600; }
+  .recipient-cell .sub { color: var(--text-faint); font-size: 11.5px; }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .pill .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+  .pill-overdue { background: var(--red-light); color: var(--red); }
+  .cell-sub { font-size: 11px; color: var(--text-faint); margin-top: 2px; }
+  .file-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--blue);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .file-link svg { width: 14px; height: 14px; }
+  .no-file { color: var(--text-faint); font-size: 12px; }
+  .empty-state { padding: 60px 20px; text-align: center; color: var(--text-mute); }
+  .empty-state svg { width: 40px; height: 40px; color: var(--text-faint); margin-bottom: 12px; }
+  .empty-state h3 { margin: 0 0 6px; font-size: 15px; color: var(--text); }
+  .empty-state p { margin: 0 0 16px; font-size: 13px; }
+  .cat-badge { font-size: 11px; font-weight: 700; color: var(--navy-2); background: var(--gray-light); padding: 3px 8px; border-radius: 5px; }
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,24,42,.5);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 5vh 16px;
+    z-index: 100;
+    overflow-y: auto;
+  }
+  .overlay.hidden { display: none; }
+  .modal {
+    background: #fff;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 640px;
+    box-shadow: 0 20px 60px rgba(15,24,42,.3);
+    margin-bottom: 5vh;
+  }
+  .modal.modal-wide { max-width: 760px; }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-head h2 { font-size: 16px; margin: 0; font-weight: 700; }
+  .modal-close { background: none; border: none; cursor: pointer; color: var(--text-faint); padding: 4px; border-radius: 6px; }
+  .modal-close:hover { background: var(--bg); color: var(--text); }
+  .modal-body { padding: 20px 22px; max-height: 70vh; overflow-y: auto; }
+  .modal-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 16px 22px; border-top: 1px solid var(--border); }
+  .field { margin-bottom: 15px; }
+  .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--text-mute); margin-bottom: 6px; }
+  .field .hint { font-size: 11.5px; color: var(--text-faint); margin-top: 5px; }
+  .field .input, .field select, .field textarea { width: 100%; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .row3 { display: grid; grid-template-columns: 1.4fr .8fr 1fr; gap: 12px; }
+  .ref-preview {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--blue-light);
+    border: 1px dashed #A9C4F5;
+    border-radius: 9px;
+    padding: 11px 13px;
+    margin-bottom: 15px;
+  }
+  .ref-preview .ref-chip { font-size: 14px; padding: 6px 10px; }
+  .ref-preview .edit-toggle {
+    margin-left: auto;
+    background: none;
+    border: none;
+    font-size: 11.5px;
+    color: var(--blue);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .drop-zone {
+    border: 1.6px dashed var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: .15s;
+    background: #FBFCFE;
+  }
+  .drop-zone:hover, .drop-zone.drag { border-color: var(--blue); background: var(--blue-light); }
+  .drop-zone svg { width: 26px; height: 26px; color: var(--text-faint); margin-bottom: 6px; }
+  .drop-zone p { margin: 0; font-size: 13px; color: var(--text-mute); }
+  .drop-zone .sub { font-size: 11.5px; color: var(--text-faint); margin-top: 3px; }
+  .file-picked {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+  .file-picked svg { width: 20px; height: 20px; color: var(--blue); flex: none; }
+  .file-picked .fname { font-size: 13px; font-weight: 600; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .file-picked .fsize { font-size: 11.5px; color: var(--text-faint); }
+  .file-picked button { background: none; border: none; cursor: pointer; color: var(--text-faint); }
+  .banner { border-radius: 9px; padding: 10px 13px; font-size: 13px; margin-bottom: 15px; display: flex; gap: 8px; align-items: flex-start; }
+  .banner svg { width: 16px; height: 16px; flex: none; margin-top: 1px; }
+  .banner-error { background: var(--red-light); color: #9B1C1C; }
+  .banner-info { background: var(--blue-light); color: #1D4ED8; }
+  #login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(1100px 550px at 15% -10%, #12305F 0%, transparent 55%),
+                radial-gradient(900px 500px at 110% 10%, #0B4A5A 0%, transparent 50%),
+                var(--navy);
+    padding: 20px;
+  }
+  .login-card {
+    background: #fff;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 380px;
+    padding: 34px 30px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.35);
+  }
+  .login-mark {
+    width: 52px;
+    height: 52px;
+    border-radius: 13px;
+    margin: 0 auto 18px;
+    background: linear-gradient(135deg,#0B1A33 0%, #123A78 45%, var(--cyan) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-weight: 700;
+    color: #fff;
+    font-size: 22px;
+    box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.18);
+  }
+  .login-card h1 { text-align: center; font-size: 17px; margin: 0 0 3px; font-weight: 800; }
+  .login-card p.sub { text-align: center; color: var(--text-mute); font-size: 13px; margin: 0 0 24px; }
+  .login-card .field { margin-bottom: 14px; }
+  .login-card .input { width: 100%; padding: 11px 13px; font-size: 14px; }
+  .login-card .btn-primary { width: 100%; justify-content: center; padding: 11px; font-size: 14px; margin-top: 6px; }
+  .login-err { color: var(--red); font-size: 12.5px; margin-top: 9px; text-align: center; }
+  .login-foot { text-align: center; font-size: 11.5px; color: var(--text-faint); margin-top: 22px; }
+  #name-prompt-overlay .modal { max-width: 380px; }
+  .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .admin-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 18px; box-shadow: var(--shadow); }
+  .admin-card h3 { margin: 0 0 3px; font-size: 14.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .admin-card .desc { font-size: 12px; color: var(--text-mute); margin: 0 0 14px; }
+  .admin-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .admin-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+  }
+  .admin-row .code { font-family: var(--mono); font-weight: 700; font-size: 11.5px; background: #fff; border: 1px solid var(--border); padding: 2px 6px; border-radius: 5px; }
+  .admin-row .label { font-size: 12.5px; flex: 1; }
+  .admin-row .swatch { width: 11px; height: 11px; border-radius: 50%; flex: none; }
+  .admin-row button { background: none; border: none; cursor: pointer; color: var(--text-faint); padding: 3px; border-radius: 5px; }
+  .admin-row button:hover { color: var(--red); background: #fff; }
+  .admin-add-row { display: flex; gap: 6px; }
+  .admin-add-row input, .admin-add-row select { flex: 1; font-size: 12.5px; padding: 7px 9px; }
+  .admin-add-row button { flex: none; }
+  .purple-strip { height: 3px; background: linear-gradient(90deg,var(--purple),var(--cyan)); border-radius: 3px; margin-bottom: 14px; }
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .switch { position: relative; width: 34px; height: 19px; flex: none; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .switch .slider { position: absolute; inset: 0; background: var(--border); border-radius: 20px; cursor: pointer; transition: .15s; }
+  .switch .slider:before { content: ""; position: absolute; width: 14px; height: 14px; left: 2.5px; top: 2.5px; background: #fff; border-radius: 50%; transition: .15s; }
+  .switch input:checked + .slider { background: var(--purple); }
+  .switch input:checked + .slider:before { transform: translateX(15px); }
+  .seed-box { border: 1px dashed var(--border); border-radius: 10px; padding: 14px; text-align: center; background: var(--purple-light); }
+  .seed-box p { margin: 0 0 10px; font-size: 12.5px; color: #5A3A78; }
+  .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; margin-bottom: 18px; }
+  .detail-item .dl { font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: var(--text-faint); font-weight: 700; margin-bottom: 4px; }
+  .detail-item .dv { font-size: 13.5px; font-weight: 600; }
+  .detail-notes { background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; font-size: 13px; color: var(--text-mute); white-space: pre-wrap; }
+  .toast-wrap { position: fixed; bottom: 20px; right: 20px; z-index: 200; display: flex; flex-direction: column; gap: 8px; }
+  .toast { background: var(--navy); color: #fff; padding: 11px 16px; border-radius: 9px; font-size: 13px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.25); display: flex; align-items: center; gap: 8px; animation: toastin .2s ease; }
+  .toast.err { background: var(--red); }
+  .toast.ok svg { color: #6EE7B7; }
+  @keyframes toastin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .spinner { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; display: inline-block; }
+  .spinner.dark { border: 2px solid #D8DEEA; border-top-color: var(--blue); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--bg); }
+  @media (max-width:720px) {
+    .row2, .row3, .admin-grid, .detail-grid { grid-template-columns: 1fr; }
+    .topbar-search { display: none; }
+    .tab-btn { padding: 9px 10px; }
+    thead { display: none; }
+    table, tbody, tr, td { display: block; width: 100%; }
+    tbody tr { border-bottom: 1px solid var(--border); padding: 10px 14px; }
+    tbody td { border: none; padding: 3px 0; }
+  }
+</style>
 </head>
-<body class="bg-[#FAFAFB] font-[Inter] text-sm text-[#56565C]">
-<main class="checker-background flex flex-col items-center p-5" id="main">
-  <div class="mt-25 flex w-full max-w-[40em] items-center justify-center lg:mt-34">
-    <div class="rounded-[25%] border border-[#19191C0A] bg-[#F9F9FA] p-3 shadow-[0px_9.36px_9.36px_0px_hsla(0,0%,0%,0.04)]">
-      <div class="rounded-[25%] border border-[#FAFAFB] bg-white p-5 shadow-[0px_2px_12px_0px_hsla(0,0%,0%,0.03)] lg:p-9">
-        <img alt="Javascript logo" src="./images/javascript.svg" class="h-14 w-14" width="56" height="56">
+<body>
+
+<!-- ===================== LOGIN ===================== -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-mark">D</div>
+    <h1>DIRA Document Reference Log</h1>
+    <p class="sub">Enter the shared access password to continue.</p>
+    <form id="login-form">
+      <div class="field">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" class="input" placeholder="••••••••" autocomplete="current-password" required />
       </div>
+      <button type="submit" class="btn btn-primary" id="login-btn">
+        <span id="login-btn-text">Log in</span>
+      </button>
+      <div class="login-err hidden" id="login-err"></div>
+    </form>
+    <div class="login-foot">DIRA Group · internal use only</div>
+  </div>
+</div>
+
+<!-- ===================== LOADING ===================== -->
+<div class="loading-screen hidden" id="loading-screen">
+  <div class="spinner dark" style="width:26px;height:26px;border-width:3px;"></div>
+</div>
+
+<!-- ===================== APP ===================== -->
+<div id="app">
+  <div class="topbar">
+    <div class="brandmark">D</div>
+    <div class="brand-text"><b>DIRA</b><span>Document Reference Log</span></div>
+
+    <div class="tab-nav" style="margin-left:22px;">
+      <button class="tab-btn active" data-tab="records">Records</button>
+      <button class="tab-btn admin-tab hidden" data-tab="admin" id="admin-tab-btn">Admin</button>
     </div>
-    <div class="flex w-38 items-center transition-opacity duration-2500 opacity-0" id="success-icon">
-      <div class="to-[rgba(253, 54, 110, 0.15)] h-[1px] flex-1 bg-gradient-to-l from-[#f02e65]"></div>
-      <div class="icon-check flex h-5 w-5 items-center justify-center rounded-full border border-[#FD366E52] bg-[#FD366E14] text-[#FD366E]"></div>
-      <div class="to-[rgba(253, 54, 110, 0.15)] h-[1px] flex-1 bg-gradient-to-r from-[#f02e65]"></div>
+
+    <div class="topbar-spacer"></div>
+
+    <div class="topbar-search hidden" id="topbar-search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" id="search-input" placeholder="Search ref, recipient, notes…" />
     </div>
-    <div class="rounded-[25%] border border-[#19191C0A] bg-[#F9F9FA] p-3 shadow-[0px_9.36px_9.36px_0px_hsla(0,0%,0%,0.04)]">
-      <div class="rounded-[25%] border border-[#FAFAFB] bg-white p-5 shadow-[0px_2px_12px_0px_hsla(0,0%,0%,0.03)] lg:p-9">
-        <img alt="Appwrite logo" src="./images/appwrite.svg" class="h-14 w-14" width="56" height="56">
+
+    <div style="position:relative;">
+      <div class="user-chip" id="user-chip">
+        <div class="user-avatar" id="user-avatar">–</div>
+        <div>
+          <div class="uname" id="user-name-label">—</div>
+          <div class="urole" id="user-role-label">—</div>
+        </div>
+      </div>
+      <div class="user-menu" id="user-menu">
+        <div class="mi-sub">Signed in as</div>
+        <div class="mi" style="font-weight:700;" id="user-menu-email">—</div>
+        <div style="height:1px;background:var(--border);margin:6px 0;"></div>
+        <div class="mi" id="change-name-btn">Change display name</div>
+        <div class="mi danger" id="logout-btn">Log out</div>
       </div>
     </div>
   </div>
 
-  <section class="mt-12 flex h-52 flex-col items-center" id="status-section">
-    <div class="flex flex-row gap-4" id="loading-spinner" style="display: none;">
-      <div role="status">
-        <svg aria-hidden="true" class="h-5 w-5 animate-spin fill-[#FD366E] text-gray-200 dark:text-gray-600" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
-          <path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="currentFill"/>
-        </svg>
-        <span class="sr-only">Loading...</span>
+  <!-- ---------- Records view ---------- -->
+  <main class="view" id="view-records">
+    <div class="view-head">
+      <div>
+        <h1>Submitted documents</h1>
+        <p id="records-count-label">Loading records…</p>
       </div>
-      <span>Waiting for connection...</span>
+      <button class="btn btn-primary" id="new-record-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+        New record
+      </button>
     </div>
-    <h1 class="font-[Poppins] text-2xl font-light text-[#2D2D31]" id="status-message">Check connection</h1>
-    <p class="mt-2 mb-8" id="status-description">Send a ping to verify the connection</p>
-    <button class="cursor-pointer rounded-md bg-[#FD366E] px-2.5 py-1.5" id="ping-button">
-      <span class="text-white">Send a ping</span>
-    </button>
-  </section>
 
-  <div class="grid grid-rows-3 gap-7 lg:grid-cols-3 lg:grid-rows-none">
-    <div class="flex h-full w-72 flex-col gap-2 rounded-md border border-[#EDEDF0] bg-white p-4">
-      <h2 class="text-xl font-light text-[#2D2D31]">Edit your app</h2>
-      <p>Edit <code class="rounded-sm bg-[#EDEDF0] p-1">app/page.js</code> to get started with building your app.</p>
+    <div class="filters">
+      <select id="filter-category"><option value="">All categories</option></select>
+      <select id="filter-status">
+        <option value="">All statuses</option>
+        <option value="__overdue">Overdue</option>
+      </select>
+      <select id="filter-year"><option value="">All years</option></select>
     </div>
-    <a href="https://cloud.appwrite.io" target="_blank" rel="noopener noreferrer">
-      <div class="flex h-full w-72 flex-col gap-2 rounded-md border border-[#EDEDF0] bg-white p-4">
-        <div class="flex flex-row items-center justify-between">
-          <h2 class="text-xl font-light text-[#2D2D31]">Go to console</h2>
-          <span class="icon-arrow-right text-[#D8D8DB]"></span>
-        </div>
-        <p>Navigate to the console to control and oversee the Appwrite services.</p>
-      </div>
-    </a>
-    <a href="https://appwrite.io/docs" target="_blank" rel="noopener noreferrer">
-      <div class="flex h-full w-72 flex-col gap-2 rounded-md border border-[#EDEDF0] bg-white p-4">
-        <div class="flex flex-row items-center justify-between">
-          <h2 class="text-xl font-light text-[#2D2D31]">Explore docs</h2>
-          <span class="icon-arrow-right text-[#D8D8DB]"></span>
-        </div>
-        <p>Discover the full power of Appwrite by diving into our documentation.</p>
-      </div>
-    </a>
-  </div>
 
-  <aside class="fixed bottom-0 flex w-full cursor-pointer border-t border-[#EDEDF0] bg-white">
-    <details id="logs-details" class="w-full">
-      <summary class="flex w-full flex-row justify-between p-4 marker:content-none">
-        <div class="flex gap-2">
-          <span class="font-semibold">Logs</span>
-          <div class="flex items-center rounded-md bg-[#E6E6E6] px-2" id="log-count" style="display: none;">
-            <span class="font-semibold" id="log-count-value"></span>
-          </div>
-        </div>
-        <div class="icon">
-          <span class="icon-cheveron-down" aria-hidden="true"></span>
-        </div>
-      </summary>
-      <div class="flex w-full flex-col lg:flex-row">
-        <div class="flex flex-col border-r border-[#EDEDF0]">
-          <div class="border-y border-[#EDEDF0] bg-[#FAFAFB] px-4 py-2 text-[#97979B]">Project</div>
-          <div class="grid grid-cols-2 gap-4 p-4">
-            <div class="flex flex-col">
-              <span class="text-[#97979B]">Endpoint</span>
-              <span class="truncate" id="project-endpoint"></span>
-            </div>
-            <div class="flex flex-col">
-              <span class="text-[#97979B]">Project-ID</span>
-              <span class="truncate" id="project-id"></span>
-            </div>
-            <div class="flex flex-col">
-              <span class="text-[#97979B]">Project name</span>
-              <span class="truncate" id="project-name"></span>
-            </div>
-          </div>
-        </div>
-        <div class="flex-grow">
-          <table class="w-full">
-            <thead>
-            <tr class="border-y border-[#EDEDF0] bg-[#FAFAFB] text-[#97979B]">
-              <td class="w-52 py-2 pl-4">Date</td>
-              <td>Status</td>
-              <td>Method</td>
-              <td class="hidden lg:table-cell">Path</td>
-              <td class="hidden lg:table-cell">Response</td>
-            </tr>
-            </thead>
-            <tbody id="log-table">
+    <div class="card">
+      <div id="records-table-wrap">
+        <table id="records-table">
+          <thead>
             <tr>
-              <td class="py-2 pl-4 font-[Fira_Code]">There are no logs to show</td>
+              <th>Reference</th>
+              <th>Recipient</th>
+              <th>Category</th>
+              <th>Submitted</th>
+              <th>Status</th>
+              <th>By</th>
+              <th>File</th>
             </tr>
-            </tbody>
-          </table>
+          </thead>
+          <tbody id="records-tbody"></tbody>
+        </table>
+      </div>
+      <div class="empty-state hidden" id="records-empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        <h3 id="empty-title">No records yet</h3>
+        <p id="empty-sub">Log your first submitted document to start tracking it.</p>
+        <button class="btn btn-primary" id="empty-new-btn">New record</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ---------- Admin view ---------- -->
+  <main class="view hidden" id="view-admin">
+    <div class="view-head">
+      <div>
+        <h1>Admin settings</h1>
+        <p>Manage categories, statuses, and the overdue threshold. Only you can see this tab.</p>
+      </div>
+    </div>
+
+    <div class="admin-grid">
+      <div class="admin-card">
+        <div class="purple-strip"></div>
+        <h3>Reference categories</h3>
+        <p class="desc">The middle segment of every reference number, e.g. <b>PROP</b> in DIRA-PROP-2026-JUA-001.</p>
+        <div class="admin-list" id="cat-list"></div>
+        <div class="admin-add-row">
+          <input type="text" id="cat-code-input" placeholder="Code (e.g. MOU)" maxlength="10" style="max-width:120px;text-transform:uppercase;" />
+          <input type="text" id="cat-label-input" placeholder="Label (e.g. Memorandum of Understanding)" />
+          <button class="btn btn-secondary btn-sm" id="cat-add-btn">Add</button>
         </div>
       </div>
-    </details>
-  </aside>
-</main>
 
-<script type="module">
-  import { client } from "./lib/appwrite.js";
-  import { AppwriteException } from "appwrite";
-  import "@appwrite.io/pink-icons";
+      <div class="admin-card">
+        <div class="purple-strip"></div>
+        <h3>Statuses</h3>
+        <p class="desc">What each record's response state can be. Mark a status "closed" to stop it from ever being flagged overdue.</p>
+        <div class="admin-list" id="status-list"></div>
+        <div class="admin-add-row">
+          <input type="text" id="status-name-input" placeholder="Status name" />
+          <input type="color" id="status-color-input" value="#2D6CDF" style="flex:none;width:38px;padding:2px;" />
+          <button class="btn btn-secondary btn-sm" id="status-add-btn">Add</button>
+        </div>
+      </div>
 
-  document.addEventListener("DOMContentLoaded", () => {
-    let logs = [];
-    let status = "idle";
-    let showLogs = false;
+      <div class="admin-card">
+        <div class="purple-strip"></div>
+        <h3>Overdue threshold</h3>
+        <p class="desc">Records left open (non-closed status) past this many days are flagged <b>Overdue</b> in red. You can override this per record.</p>
+        <div class="field" style="margin-bottom:8px;">
+          <label for="overdue-days-input">Default days before overdue</label>
+          <input type="number" min="1" id="overdue-days-input" class="input" style="max-width:120px;" />
+        </div>
+        <button class="btn btn-primary btn-sm" id="overdue-save-btn">Save threshold</button>
+      </div>
 
-    const detailsRef = document.getElementById("logs-details");
-    const main = document.getElementById("main");
-    const statusMessage = document.getElementById("status-message");
-    const statusDescription = document.getElementById("status-description");
-    const pingButton = document.getElementById("ping-button");
-    const loadingSpinner = document.getElementById("loading-spinner");
-    const successIcon = document.getElementById("success-icon");
-    const logCount = document.getElementById("log-count");
-    const logCountValue = document.getElementById("log-count-value");
-    const logTable = document.getElementById("log-table");
+      <div class="admin-card" id="seed-card">
+        <div class="purple-strip"></div>
+        <h3>Starter setup</h3>
+        <p class="desc">First time here? Load a sensible starting set of categories and statuses — you can edit or remove any of them afterwards.</p>
+        <div class="seed-box">
+          <p>Loads: Proposal, MOU, Letter of Intent, Contract, Invoice, Report, Letter, Other · plus Pending Response, Responded, No Response Needed.</p>
+          <button class="btn btn-secondary btn-sm" id="seed-btn">Load starter set</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
 
-    const updateHeight = () => {
-      if (detailsRef) {
-        const height = detailsRef.clientHeight;
-        main.style.marginBottom = `${height}px`;
-      }
-    };
+<!-- ===================== New / Edit record modal ===================== -->
+<div class="overlay hidden" id="record-overlay">
+  <div class="modal modal-wide">
+    <div class="modal-head">
+      <h2 id="record-modal-title">New record</h2>
+      <button class="modal-close" id="record-modal-close">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="banner banner-error hidden" id="record-form-error"></div>
 
-    window.addEventListener("resize", updateHeight);
+      <div class="row3">
+        <div class="field">
+          <label for="f-recipient">Recipient</label>
+          <input type="text" id="f-recipient" class="input" placeholder="e.g. Juakali Ltd" />
+        </div>
+        <div class="field">
+          <label for="f-recipient-code">Recipient code</label>
+          <input type="text" id="f-recipient-code" class="input" maxlength="4" style="text-transform:uppercase;font-family:var(--mono);font-weight:700;" placeholder="JUA" />
+        </div>
+        <div class="field">
+          <label for="f-category">Category</label>
+          <select id="f-category"></select>
+        </div>
+      </div>
 
-    detailsRef.addEventListener("toggle", updateHeight);
+      <div class="ref-preview">
+        <span class="ref-chip" id="ref-preview-chip">DIRA-…</span>
+        <span class="hint" id="ref-preview-hint" style="color:#3E5FA0;">auto-generated</span>
+        <button type="button" class="edit-toggle" id="ref-edit-toggle">Edit manually</button>
+      </div>
 
-    async function sendPing() {
-      if (status === "loading") return;
-      status = "loading";
-      statusMessage.textContent = "";
-      statusDescription.textContent = "";
-      pingButton.style.display = "none";
-      loadingSpinner.style.display = "flex";
+      <div class="row3">
+        <div class="field">
+          <label for="f-year">Year</label>
+          <input type="number" id="f-year" class="input" />
+        </div>
+        <div class="field">
+          <label for="f-date">Date submitted</label>
+          <input type="date" id="f-date" class="input" />
+        </div>
+        <div class="field">
+          <label for="f-status">Status</label>
+          <select id="f-status"></select>
+        </div>
+      </div>
 
-      try {
-        const result = await client.ping();
-        const log = {
-          date: new Date(),
-          method: "GET",
-          path: "/v1/ping",
-          status: 200,
-          response: JSON.stringify(result),
-        };
-        logs.unshift(log);
-        status = "success";
-        statusMessage.textContent = "Congratulations!";
-        statusDescription.textContent = "You connected your app successfully.";
+      <div class="field hidden" id="f-responded-wrap">
+        <label for="f-responded-date">Response date</label>
+        <input type="date" id="f-responded-date" class="input" />
+      </div>
 
-        updateLogs();
-      } catch (err) {
-        const log = {
-          date: new Date(),
-          method: "GET",
-          path: "/v1/ping",
-          status: err instanceof AppwriteException ? err.code : 500,
-          response: err instanceof AppwriteException ? err.message : "Something went wrong",
-        };
-        logs.unshift(log);
-        status = "error";
-        statusMessage.textContent = "Check connection";
-        statusDescription.textContent = "Send a ping to verify the connection";
-        updateLogs();
-      }
-      pingButton.style.display = "block";
-      loadingSpinner.style.display = "none";
-      successIcon.style.opacity = status === "success" ? "100" : "0";
-      showLogs = true;
+      <div class="row2">
+        <div class="field">
+          <label for="f-submitted-by">Submitted by</label>
+          <input type="text" id="f-submitted-by" class="input" placeholder="Your name" />
+        </div>
+        <div class="field">
+          <label for="f-overdue-override">Custom overdue days <span style="font-weight:500;color:var(--text-faint);">(optional)</span></label>
+          <input type="number" min="1" id="f-overdue-override" class="input" placeholder="Use default" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Document file</label>
+        <div id="drop-zone" class="drop-zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4M12 4 7 9M12 4l5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          <p>Drop a file here, or click to browse</p>
+          <p class="sub">PDF, Word, Excel, PowerPoint or image · up to 25MB</p>
+        </div>
+        <div class="file-picked hidden" id="file-picked-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+          <span class="fname" id="file-picked-name"></span>
+          <span class="fsize" id="file-picked-size"></span>
+          <button type="button" id="file-remove-btn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <input type="file" id="file-input" class="hidden" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png" />
+        <div class="hint" id="existing-file-hint"></div>
+      </div>
+
+      <div class="field">
+        <label for="f-notes">Notes <span style="font-weight:500;color:var(--text-faint);">(optional)</span></label>
+        <textarea id="f-notes" class="input" rows="3" placeholder="Any context worth keeping with this record…"></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" id="record-cancel-btn">Cancel</button>
+      <button class="btn btn-primary" id="record-save-btn">
+        <span id="record-save-text">Save record</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== Detail modal ===================== -->
+<div class="overlay hidden" id="detail-overlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="detail-ref">DIRA-…</h2>
+      <button class="modal-close" id="detail-modal-close">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="detail-grid">
+        <div class="detail-item"><div class="dl">Recipient</div><div class="dv" id="d-recipient">—</div></div>
+        <div class="detail-item"><div class="dl">Category</div><div class="dv" id="d-category">—</div></div>
+        <div class="detail-item"><div class="dl">Date submitted</div><div class="dv" id="d-date">—</div></div>
+        <div class="detail-item"><div class="dl">Status</div><div class="dv" id="d-status">—</div></div>
+        <div class="detail-item"><div class="dl">Submitted by</div><div class="dv" id="d-by">—</div></div>
+        <div class="detail-item"><div class="dl">Response date</div><div class="dv" id="d-responded">—</div></div>
+      </div>
+      <div class="field">
+        <label>Document</label>
+        <div id="d-file-wrap"></div>
+      </div>
+      <div class="field" id="d-notes-wrap">
+        <label>Notes</label>
+        <div class="detail-notes" id="d-notes">—</div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-danger hidden" id="detail-delete-btn">Delete</button>
+      <div style="flex:1;"></div>
+      <button class="btn btn-secondary" id="detail-close-btn">Close</button>
+      <button class="btn btn-primary" id="detail-edit-btn">Edit</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== First-time name prompt ===================== -->
+<div class="overlay hidden" id="name-prompt-overlay">
+  <div class="modal">
+    <div class="modal-head"><h2>What's your name?</h2></div>
+    <div class="modal-body">
+      <p style="font-size:13px;color:var(--text-mute);margin-top:0;">Shown next to every record you submit, so the team knows who to ask. You can change it any time from the menu top-right.</p>
+      <div class="field">
+        <label for="name-prompt-input">Your name</label>
+        <input type="text" id="name-prompt-input" class="input" placeholder="e.g. Arnold Fonkeng" />
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-primary" id="name-prompt-save">Continue</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<!-- ===================== Appwrite SDK v17 ===================== -->
+<script src="https://cdn.jsdelivr.net/npm/appwrite@17.0.0">
+</script>
+<script>
+  /* =========================================================================
+     DIRA · Fixed – admin/team separation + CORS warning
+     ========================================================================= */
+
+  const CONFIG = {
+    ENDPOINT: 'https://fra.cloud.appwrite.io/v1',
+    PROJECT_ID: '6a908f6f000439b88fc0',
+    DATABASE_ID: 'dira_docs',
+    COLLECTION_RECORDS: 'records',
+    COLLECTION_CATEGORIES: 'categories',
+    COLLECTION_STATUSES: 'statuses',
+    COLLECTION_SETTINGS: 'settings',
+    BUCKET_ID: 'documents',
+    ADMIN_EMAIL: 'admin@dira.internal',   // <-- only this user sees Admin tab
+    SHARED_EMAIL: 'team@dira.internal'    // <-- shared team account
+  };
+
+  const { Client, Account, Databases, Storage, ID, Query } = Appwrite;
+
+  const client = new Client()
+    .setEndpoint(CONFIG.ENDPOINT)
+    .setProject(CONFIG.PROJECT_ID);
+
+  const account = new Account(client);
+  const databases = new Databases(client);
+  const storage = new Storage(client);
+
+  /* ---------------------------- state ---------------------------- */
+  let ME = null;
+  let IS_ADMIN = false;
+  let CATEGORIES = [];
+  let STATUSES = [];
+  let SETTINGS = { defaultOverdueDays: 14 };
+  let RECORDS = [];
+  let CURRENT_TAB = 'records';
+  let EDITING_RECORD = null;
+  let PICKED_FILE = null;
+  let REF_MANUAL = false;
+  let ACTIVE_DETAIL = null;
+
+  /* ---------------------------- helpers ---------------------------- */
+  function $(id) { return document.getElementById(id); }
+
+  function esc(s) {
+    if (s == null) return '';
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' } [
+    c]));
+  }
+
+  function todayISO() { return new Date().toISOString().slice(0, 10); }
+
+  function fmtDate(iso) {
+    if (!iso) return '—';
+    const d = new Date(iso + 'T00:00:00');
+    if (isNaN(d)) return iso;
+    return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  }
+
+  function daysSince(iso) {
+    const d = new Date(iso + 'T00:00:00');
+    return Math.floor((Date.now() - d.getTime()) / 86400000);
+  }
+
+  function fileSizeLabel(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+
+  function initials(name) {
+    if (!name) return '–';
+    const parts = name.trim().split(/\s+/);
+    return ((parts[0] || '')[0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
+  }
+
+  function toast(msg, type) {
+    const t = document.createElement('div');
+    t.className = 'toast ' + (type === 'err' ? 'err' : 'ok');
+    t.textContent = msg;
+    $('toast-wrap').appendChild(t);
+    setTimeout(() => { t.remove(); }, 3400);
+  }
+
+  function setBtnLoading(btn, textEl, loading, label) {
+    btn.disabled = loading;
+    textEl.innerHTML = loading ? '<span class="spinner"></span>' : label;
+  }
+
+  /* ---------------------------- auth ---------------------------- */
+  async function tryResumeSession() {
+    try {
+      ME = await account.get();
+      return true;
+    } catch (_) { return false; }
+  }
+
+  $('login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const password = $('login-password').value;
+    const btn = $('login-btn'),
+      txt = $('login-btn-text');
+    const errEl = $('login-err');
+    errEl.classList.add('hidden');
+
+    if (!password) {
+      errEl.textContent = 'Please enter the password.';
+      errEl.classList.remove('hidden');
+      return;
     }
 
-    const updateLogs = () => {
-      logTable.innerHTML = "";
-      if (logs.length > 0) {
-        logCount.style.display = "flex";
-        logCountValue.textContent = logs.length;
-        logs.forEach((log) => {
-          const row = document.createElement("tr");
-          row.innerHTML = `
-          <td class="py-2 pl-4 font-[Fira_Code]">${log.date.toLocaleString("en-US", {
-            month: "short",
-            day: "numeric",
-            hour: "2-digit",
-            minute: "2-digit",
-          })}</td>
-          <td>
-            <div class="w-fit rounded-sm ${log.status > 400 ? "bg-[#FF453A3D] text-[#B31212]" : "bg-[#10B9813D] text-[#0A714F]"} px-1">
-              ${log.status}
-            </div>
-          </td>
-          <td>${log.method}</td>
-          <td class="hidden lg:table-cell">${log.path}</td>
-          <td class="hidden font-[Fira_Code] lg:table-cell">${log.response}</td>
-        `;
-          logTable.appendChild(row);
-        });
-      } else {
-        logCount.style.display = "none";
-        const row = document.createElement("tr");
-        row.innerHTML = `<td class="py-2 pl-4 font-[Fira_Code]">There are no logs to show</td>`;
-        logTable.appendChild(row);
-      }
-    };
+    setBtnLoading(btn, txt, true, 'Log in');
 
-    pingButton.addEventListener("click", sendPing);
-    document.getElementById('project-endpoint').textContent = import.meta.env.VITE_APPWRITE_ENDPOINT;
-    document.getElementById('project-id').textContent = import.meta.env.VITE_APPWRITE_PROJECT_ID;
-    document.getElementById('project-name').textContent = import.meta.env.VITE_APPWRITE_PROJECT_NAME;
-    updateHeight();
+    try {
+      // Try admin first, then team.
+      let success = false;
+      try {
+        await account.createEmailPasswordSession({ email: CONFIG.ADMIN_EMAIL, password });
+        success = true;
+      } catch (_) {
+        // not admin, try team
+        try {
+          await account.createEmailPasswordSession({ email: CONFIG.SHARED_EMAIL, password });
+          success = true;
+        } catch (__) { /* both failed */ }
+      }
+
+      if (!success) throw new Error('bad-password');
+
+      ME = await account.get();
+      await boot();
+    } catch (err) {
+      console.error('Login error:', err);
+      errEl.textContent = 'Incorrect password. Please try again.';
+      errEl.classList.remove('hidden');
+      if (err.type === 'user_not_found') {
+        errEl.textContent = 'User not found. Make sure you created the accounts in Appwrite.';
+      }
+    } finally {
+      setBtnLoading(btn, txt, false, 'Log in');
+    }
   });
+
+  $('logout-btn').addEventListener('click', async () => {
+    try { await account.deleteSession({ sessionId: 'current' }); } catch (_) {}
+    location.reload();
+  });
+
+  /* ---------------------------- boot ---------------------------- */
+  async function boot() {
+    // Determine admin status from the logged‑in email.
+    IS_ADMIN = ME.email.toLowerCase() === CONFIG.ADMIN_EMAIL.toLowerCase();
+
+    $('login-screen').style.display = 'none';
+    $('app').classList.add('visible');
+
+    const displayName = localStorage.getItem('dira_display_name') || (IS_ADMIN ? 'Admin' : 'Team');
+    $('user-name-label').textContent = displayName;
+    $('user-role-label').textContent = IS_ADMIN ? 'Administrator' : 'Team';
+    $('user-avatar').textContent = initials(displayName);
+    $('user-menu-email').textContent = ME.email;
+
+    if (IS_ADMIN) {
+      $('admin-tab-btn').classList.remove('hidden');
+    } else {
+      $('admin-tab-btn').classList.add('hidden');
+      // If admin tab was active, switch to records
+      if (CURRENT_TAB === 'admin') {
+        CURRENT_TAB = 'records';
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelector('[data-tab="records"]').classList.add('active');
+        $('view-records').classList.remove('hidden');
+        $('view-admin').classList.add('hidden');
+      }
+    }
+
+    if (!localStorage.getItem('dira_display_name')) {
+      $('name-prompt-overlay').classList.remove('hidden');
+    }
+
+    await loadAllData();
+    renderAll();
+    $('topbar-search-wrap').classList.remove('hidden');
+  }
+
+  $('name-prompt-save').addEventListener('click', () => {
+    const v = $('name-prompt-input').value.trim();
+    if (!v) return;
+    localStorage.setItem('dira_display_name', v);
+    $('user-name-label').textContent = v;
+    $('user-avatar').textContent = initials(v);
+    $('name-prompt-overlay').classList.add('hidden');
+  });
+
+  $('change-name-btn').addEventListener('click', () => {
+    $('user-menu').classList.remove('open');
+    $('name-prompt-input').value = localStorage.getItem('dira_display_name') || '';
+    $('name-prompt-overlay').classList.remove('hidden');
+  });
+
+  $('user-chip').addEventListener('click', () => $('user-menu').classList.toggle('open'));
+  document.addEventListener('click', (e) => {
+    if (!$('user-chip').contains(e.target) && !$('user-menu').contains(e.target)) {
+      $('user-menu').classList.remove('open');
+    }
+  });
+
+  /* ---------------------------- data loading (Appwrite v17) ---------------------------- */
+  async function loadAllData() {
+    const [catRes, statRes, recRes, setRes] = await Promise.allSettled([
+      databases.listDocuments(CONFIG.DATABASE_ID, CONFIG.COLLECTION_CATEGORIES, [
+        Query.limit(200),
+        Query.orderAsc('sortOrder')
+      ]),
+      databases.listDocuments(CONFIG.DATABASE_ID, CONFIG.COLLECTION_STATUSES, [
+        Query.limit(200),
+        Query.orderAsc('sortOrder')
+      ]),
+      databases.listDocuments(CONFIG.DATABASE_ID, CONFIG.COLLECTION_RECORDS, [
+        Query.limit(1000),
+        Query.orderDesc('$createdAt')
+      ]),
+      databases.getDocument(CONFIG.DATABASE_ID, CONFIG.COLLECTION_SETTINGS, 'global')
+        .catch(() => ({ defaultOverdueDays: 14 }))
+    ]);
+
+    CATEGORIES = catRes.status === 'fulfilled' ? catRes.value.documents : [];
+    STATUSES = statRes.status === 'fulfilled' ? statRes.value.documents : [];
+    RECORDS = recRes.status === 'fulfilled' ? recRes.value.documents : [];
+    SETTINGS = setRes.status === 'fulfilled' && setRes.value.defaultOverdueDays ?
+      setRes.value :
+      { defaultOverdueDays: 14 };
+  }
+
+  /* ---------------------------- render ---------------------------- */
+  function renderAll() {
+    populateCategoryFilters();
+    populateStatusFilter();
+    populateYearFilter();
+    populateCategorySelect();
+    populateStatusSelect();
+    renderRecordsTable();
+    renderAdminLists();
+    $('overdue-days-input').value = SETTINGS.defaultOverdueDays || 14;
+  }
+
+  function categoryLabel(code) {
+    const c = CATEGORIES.find(x => x.code === code);
+    return c ? c.label : code;
+  }
+
+  function statusObj(name) {
+    return STATUSES.find(s => s.name === name);
+  }
+
+  function isOverdue(rec) {
+    const st = statusObj(rec.status);
+    if (!st || st.isTerminal) return false;
+    const threshold = rec.overdueDaysOverride || SETTINGS.defaultOverdueDays || 14;
+    return daysSince(rec.dateSubmitted) > threshold;
+  }
+
+  /* ---------------------------- tabs ---------------------------- */
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.classList.contains('hidden')) return;
+      CURRENT_TAB = btn.dataset.tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      $('view-records').classList.toggle('hidden', CURRENT_TAB !== 'records');
+      $('view-admin').classList.toggle('hidden', CURRENT_TAB !== 'admin');
+    });
+  });
+
+  /* ---------------------------- filters ---------------------------- */
+  function populateCategoryFilters() {
+    const sel = $('filter-category');
+    const current = sel.value;
+    sel.innerHTML = '<option value="">All categories</option>' +
+      CATEGORIES.map(c => `<option value="${esc(c.code)}">${esc(c.label)} (${esc(c.code)})</option>`).join('');
+    sel.value = current;
+  }
+
+  function populateStatusFilter() {
+    const sel = $('filter-status');
+    const current = sel.value;
+    sel.innerHTML = '<option value="">All statuses</option><option value="__overdue">Overdue</option>' +
+      STATUSES.map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('');
+    sel.value = current;
+  }
+
+  function populateYearFilter() {
+    const years = [...new Set(RECORDS.map(r => r.year))].sort((a, b) => b - a);
+    const sel = $('filter-year');
+    const current = sel.value;
+    sel.innerHTML = '<option value="">All years</option>' +
+      years.map(y => `<option value="${y}">${y}</option>`).join('');
+    sel.value = current;
+  }
+
+  ['filter-category', 'filter-status', 'filter-year'].forEach(id =>
+    $(id).addEventListener('change', renderRecordsTable)
+  );
+  $('search-input').addEventListener('input', renderRecordsTable);
+
+  /* ---------------------------- records table ---------------------------- */
+  function renderRecordsTable() {
+    const catF = $('filter-category').value;
+    const statF = $('filter-status').value;
+    const yearF = $('filter-year').value;
+    const q = $('search-input').value.trim().toLowerCase();
+
+    let rows = RECORDS.filter(r => {
+      if (catF && r.category !== catF) return false;
+      if (yearF && String(r.year) !== yearF) return false;
+      if (statF === '__overdue' && !isOverdue(r)) return false;
+      if (statF && statF !== '__overdue' && r.status !== statF) return false;
+      if (q) {
+        const hay = (r.$id + ' ' + r.recipient + ' ' + (r.notes || '')).toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    $('records-count-label').textContent = rows.length + (rows.length === 1 ? ' record' : ' records');
+
+    const tbody = $('records-tbody');
+    if (rows.length === 0) {
+      $('records-table-wrap').classList.add('hidden');
+      $('records-empty').classList.remove('hidden');
+      const noneAtAll = RECORDS.length === 0;
+      $('empty-title').textContent = noneAtAll ? 'No records yet' : 'No records match your filters';
+      $('empty-sub').textContent = noneAtAll ?
+        'Log your first submitted document to start tracking it.' :
+        'Try clearing a filter or search term.';
+      return;
+    }
+    $('records-table-wrap').classList.remove('hidden');
+    $('records-empty').classList.add('hidden');
+
+    tbody.innerHTML = rows.map(r => {
+      const overdue = isOverdue(r);
+      const st = statusObj(r.status);
+      const color = overdue ? '#DC2626' : (st ? st.colorHex : '#64748B');
+      const pillLabel = overdue ? 'Overdue' : r.status;
+      return `
+        <tr data-id="${esc(r.$id)}">
+          <td><span class="ref-chip">${esc(r.$id)}</span></td>
+          <td class="recipient-cell"><b>${esc(r.recipient)}</b></td>
+          <td><span class="cat-badge">${esc(categoryLabel(r.category))}</span></td>
+          <td>${fmtDate(r.dateSubmitted)}<div class="cell-sub">${daysSince(r.dateSubmitted)}d ago</div></td>
+          <td>
+            <span class="pill" style="background:${color}18;color:${color};"><span class="dot"></span>${esc(pillLabel)}</span>
+            ${overdue ? `<div class="cell-sub">was: ${esc(r.status)}</div>` : ''}
+          </td>
+          <td>${esc(r.submittedBy||'—')}</td>
+          <td>${r.fileId ? `<a class="file-link" href="#" data-fileview="${esc(r.fileId)}" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>View</a>` : `<span class="no-file">none</span>`}</td>
+        </tr>`;
+    }).join('');
+
+    tbody.querySelectorAll('tr').forEach(tr => {
+      tr.addEventListener('click', () => openDetail(tr.dataset.id));
+    });
+    tbody.querySelectorAll('[data-fileview]').forEach(a => {
+      a.addEventListener('click', (e) => { e.preventDefault();
+        openFile(a.dataset.fileview); });
+    });
+  }
+
+  function openFile(fileId) {
+    const url = storage.getFileView({ bucketId: CONFIG.BUCKET_ID, fileId });
+    window.open(url, '_blank');
+  }
+
+  $('new-record-btn').addEventListener('click', () => openRecordModal(null));
+  $('empty-new-btn').addEventListener('click', () => openRecordModal(null));
+
+  /* ---------------------------- record modal (create/edit) ---------------------------- */
+  function populateCategorySelect() {
+    $('f-category').innerHTML = CATEGORIES.length ?
+      CATEGORIES.map(c => `<option value="${esc(c.code)}">${esc(c.label)} (${esc(c.code)})</option>`).join('') :
+      '<option value="">No categories yet — ask your admin</option>';
+  }
+
+  function populateStatusSelect() {
+    $('f-status').innerHTML = STATUSES.length ?
+      STATUSES.map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('') :
+      '<option value="">No statuses yet — ask your admin</option>';
+  }
+
+  function suggestCode(name) {
+    const words = name.trim().split(/\s+/).filter(Boolean);
+    if (words.length === 0) return '';
+    if (words.length === 1) return words[0].slice(0, 3).toUpperCase();
+    return words.slice(0, 4).map(w => w[0]).join('').toUpperCase().slice(0, 4);
+  }
+
+  async function updateRefPreview() {
+    if (REF_MANUAL) return;
+    const cat = $('f-category').value || 'CAT';
+    const year = $('f-year').value || new Date().getFullYear();
+    const code = ($('f-recipient-code').value || 'XXX').toUpperCase();
+    let seq = 1;
+    try {
+      const res = await databases.listDocuments(CONFIG.DATABASE_ID, CONFIG.COLLECTION_RECORDS, [
+        Query.equal('category', cat),
+        Query.equal('year', Number(year)),
+        Query.equal('recipientCode', code),
+        Query.limit(1)
+      ]);
+      seq = (res.total || 0) + 1;
+    } catch (_) { /* ignore */ }
+    const ref = `DIRA-${cat}-${year}-${code}-${String(seq).padStart(3,'0')}`;
+    $('ref-preview-chip').textContent = ref;
+  }
+
+  ['f-category', 'f-year', 'f-recipient-code'].forEach(id =>
+    $(id).addEventListener('input', updateRefPreview)
+  );
+  $('f-recipient').addEventListener('input', () => {
+    if (!EDITING_RECORD) {
+      $('f-recipient-code').value = suggestCode($('f-recipient').value);
+      updateRefPreview();
+    }
+  });
+
+  $('ref-edit-toggle').addEventListener('click', () => {
+    REF_MANUAL = !REF_MANUAL;
+    const chip = $('ref-preview-chip');
+    chip.contentEditable = REF_MANUAL ? 'true' : 'false';
+    chip.style.outline = REF_MANUAL ? '1.4px solid var(--blue)' : 'none';
+    chip.style.background = REF_MANUAL ? '#fff' : '';
+    $('ref-edit-toggle').textContent = REF_MANUAL ? 'Auto-generate' : 'Edit manually';
+    $('ref-preview-hint').textContent = REF_MANUAL ? 'editing manually' : 'auto-generated';
+    if (!REF_MANUAL) updateRefPreview();
+  });
+
+  $('f-status').addEventListener('change', () => {
+    const st = statusObj($('f-status').value);
+    $('f-responded-wrap').classList.toggle('hidden', !(st && st.isTerminal && st.name.toLowerCase().includes(
+    'respond')));
+  });
+
+  function openRecordModal(rowId) {
+    EDITING_RECORD = rowId ? RECORDS.find(r => r.$id === rowId) : null;
+    PICKED_FILE = null;
+    REF_MANUAL = false;
+    $('record-form-error').classList.add('hidden');
+    $('record-modal-title').textContent = EDITING_RECORD ? 'Edit record' : 'New record';
+    $('ref-edit-toggle').classList.toggle('hidden', !!EDITING_RECORD);
+    $('ref-preview-chip').contentEditable = 'false';
+
+    populateCategorySelect();
+    populateStatusSelect();
+
+    if (EDITING_RECORD) {
+      const r = EDITING_RECORD;
+      $('f-recipient').value = r.recipient || '';
+      $('f-recipient-code').value = r.recipientCode || '';
+      $('f-category').value = r.category || '';
+      $('f-year').value = r.year || new Date().getFullYear();
+      $('f-date').value = r.dateSubmitted || todayISO();
+      $('f-status').value = r.status || '';
+      $('f-submitted-by').value = r.submittedBy || '';
+      $('f-overdue-override').value = r.overdueDaysOverride || '';
+      $('f-notes').value = r.notes || '';
+      $('f-responded-date').value = r.respondedDate || '';
+      $('ref-preview-chip').textContent = r.$id;
+      $('ref-preview-hint').textContent = 'reference cannot be changed after creation';
+      const st = statusObj(r.status);
+      $('f-responded-wrap').classList.toggle('hidden', !(st && st.isTerminal));
+      $('existing-file-hint').textContent = r.fileId ?
+        'A file is already attached. Choosing a new one will replace it.' :
+        '';
+    } else {
+      $('f-recipient').value = '';
+      $('f-recipient-code').value = '';
+      $('f-category').value = CATEGORIES[0]?.code || '';
+      $('f-year').value = new Date().getFullYear();
+      $('f-date').value = todayISO();
+      $('f-status').value = STATUSES.find(s => !s.isTerminal)?.name || (STATUSES[0]?.name || '');
+      $('f-submitted-by').value = localStorage.getItem('dira_display_name') || '';
+      $('f-overdue-override').value = '';
+      $('f-notes').value = '';
+      $('f-responded-date').value = '';
+      $('f-responded-wrap').classList.add('hidden');
+      $('existing-file-hint').textContent = '';
+      updateRefPreview();
+    }
+    resetFilePicker();
+    $('record-overlay').classList.remove('hidden');
+  }
+
+  function closeRecordModal() { $('record-overlay').classList.add('hidden'); }
+  $('record-modal-close').addEventListener('click', closeRecordModal);
+  $('record-cancel-btn').addEventListener('click', closeRecordModal);
+
+  /* ---- file picker ---- */
+  function resetFilePicker() {
+    PICKED_FILE = null;
+    $('file-input').value = '';
+    $('drop-zone').classList.remove('hidden');
+    $('file-picked-row').classList.add('hidden');
+  }
+
+  function pickFile(file) {
+    if (!file) return;
+    if (file.size > 25 * 1024 * 1024) { toast('File is larger than 25MB', 'err'); return; }
+    PICKED_FILE = file;
+    $('drop-zone').classList.add('hidden');
+    $('file-picked-row').classList.remove('hidden');
+    $('file-picked-name').textContent = file.name;
+    $('file-picked-size').textContent = fileSizeLabel(file.size);
+  }
+  $('drop-zone').addEventListener('click', () => $('file-input').click());
+  $('file-input').addEventListener('change', (e) => pickFile(e.target.files[0]));
+  $('drop-zone').addEventListener('dragover', (e) => { e.preventDefault();
+    $('drop-zone').classList.add('drag'); });
+  $('drop-zone').addEventListener('dragleave', () => $('drop-zone').classList.remove('drag'));
+  $('drop-zone').addEventListener('drop', (e) => {
+    e.preventDefault();
+    $('drop-zone').classList.remove('drag');
+    if (e.dataTransfer.files[0]) pickFile(e.dataTransfer.files[0]);
+  });
+  $('file-remove-btn').addEventListener('click', resetFilePicker);
+
+  /* ---- save record ---- */
+  $('record-save-btn').addEventListener('click', async () => {
+    const errBox = $('record-form-error');
+    errBox.classList.add('hidden');
+
+    const recipient = $('f-recipient').value.trim();
+    const recipientCode = $('f-recipient-code').value.trim().toUpperCase();
+    const category = $('f-category').value;
+    const year = Number($('f-year').value);
+    const dateSubmitted = $('f-date').value;
+    const status = $('f-status').value;
+    const submittedBy = $('f-submitted-by').value.trim();
+    const overdueDaysOverride = $('f-overdue-override').value ? Number($('f-overdue-override').value) : null;
+    const notes = $('f-notes').value.trim();
+    const respondedDate = $('f-responded-date').value || null;
+
+    if (!recipient || !recipientCode || !category || !year || !dateSubmitted || !status || !submittedBy) {
+      errBox.textContent = 'Please fill in recipient, category, date, status, and your name.';
+      errBox.classList.remove('hidden');
+      return;
+    }
+
+    const btn = $('record-save-btn'),
+      txt = $('record-save-text');
+    setBtnLoading(btn, txt, true, 'Save record');
+
+    try {
+      let fileId = EDITING_RECORD ? EDITING_RECORD.fileId : null;
+      let fileName = EDITING_RECORD ? EDITING_RECORD.fileName : null;
+
+      if (PICKED_FILE) {
+        const uploaded = await storage.createFile({
+          bucketId: CONFIG.BUCKET_ID,
+          fileId: ID.unique(),
+          file: PICKED_FILE
+        });
+        if (EDITING_RECORD && EDITING_RECORD.fileId) {
+          try { await storage.deleteFile({ bucketId: CONFIG.BUCKET_ID, fileId: EDITING_RECORD.fileId }); } catch (
+          _) {}
+        }
+        fileId = uploaded.$id;
+        fileName = PICKED_FILE.name;
+      }
+
+      const data = {
+        recipient,
+        recipientCode,
+        category,
+        year,
+        dateSubmitted,
+        status,
+        submittedBy,
+        overdueDaysOverride,
+        notes,
+        respondedDate,
+        fileId,
+        fileName
+      };
+
+      if (EDITING_RECORD) {
+        await databases.updateDocument(CONFIG.DATABASE_ID, CONFIG.COLLECTION_RECORDS, EDITING_RECORD.$id, data);
+        toast('Record updated');
+      } else {
+        let finalId = REF_MANUAL ? $('ref-preview-chip').textContent.trim() : null;
+        if (!finalId) {
+          finalId = await computeRefId(category, year, recipientCode);
+        }
+        try {
+          await databases.createDocument(CONFIG.DATABASE_ID, CONFIG.COLLECTION_RECORDS, finalId, data);
+        } catch (dup) {
+          const bumped = await computeRefId(category, year, recipientCode, true);
+          await databases.createDocument(CONFIG.DATABASE_ID, CONFIG.COLLECTION_RECORDS, bumped, data);
+        }
+        toast('Record saved');
+      }
+
+      closeRecordModal();
+      await loadAllData();
+      renderAll();
+    } catch (err) {
+      console.error(err);
+      errBox.textContent = 'Could not save: ' + (err.message || 'unknown error');
+      errBox.classList.remove('hidden');
+    } finally {
+      setBtnLoading(btn, txt, false, 'Save record');
+    }
+  });
+
+  async function computeRefId(category, year, code, forceBump) {
+    const res = await databases.listDocuments(CONFIG.DATABASE_ID, CONFIG.COLLECTION_RECORDS, [
+      Query.equal('category', category),
+      Query.equal('year', year),
+      Query.equal('recipientCode', code),
+      Query.limit(1)
+    ]);
+    let seq = (res.total || 0) + 1 + (forceBump ? 1 : 0);
+    return `DIRA-${category}-${year}-${code}-${String(seq).padStart(3,'0')}`;
+  }
+
+  /* ---------------------------- detail modal ---------------------------- */
+  function openDetail(rowId) {
+    const r = RECORDS.find(x => x.$id === rowId);
+    if (!r) return;
+    ACTIVE_DETAIL = r;
+    $('detail-ref').textContent = r.$id;
+    $('d-recipient').textContent = r.recipient;
+    $('d-category').textContent = categoryLabel(r.category);
+    $('d-date').textContent = fmtDate(r.dateSubmitted) + ' · ' + daysSince(r.dateSubmitted) + ' days ago';
+    const overdue = isOverdue(r);
+    $('d-status').innerHTML = overdue ?
+      `<span class="pill pill-overdue"><span class="dot"></span>Overdue</span> <span class="cell-sub">underlying: ${esc(r.status)}</span>` :
+      esc(r.status);
+    $('d-by').textContent = r.submittedBy || '—';
+    $('d-responded').textContent = r.respondedDate ? fmtDate(r.respondedDate) : '—';
+    $('d-notes').textContent = r.notes || 'No notes for this record.';
+
+    if (r.fileId) {
+      $('d-file-wrap').innerHTML =
+        `<a class="file-link" href="#" id="d-file-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>${esc(r.fileName||'View document')}</a>`;
+      $('d-file-link').addEventListener('click', (e) => { e.preventDefault();
+        openFile(r.fileId); });
+    } else {
+      $('d-file-wrap').innerHTML = `<span class="no-file">No document attached</span>`;
+    }
+
+    $('detail-delete-btn').classList.toggle('hidden', !IS_ADMIN);
+    $('detail-overlay').classList.remove('hidden');
+  }
+
+  function closeDetail() { $('detail-overlay').classList.add('hidden');
+    ACTIVE_DETAIL = null; }
+  $('detail-modal-close').addEventListener('click', closeDetail);
+  $('detail-close-btn').addEventListener('click', closeDetail);
+  $('detail-edit-btn').addEventListener('click', () => { closeDetail();
+    openRecordModal(ACTIVE_DETAIL.$id); });
+  $('detail-delete-btn').addEventListener('click', async () => {
+    if (!ACTIVE_DETAIL) return;
+    if (!confirm(`Delete ${ACTIVE_DETAIL.$id}? This cannot be undone.`)) return;
+    try {
+      if (ACTIVE_DETAIL.fileId) {
+        try { await storage.deleteFile({ bucketId: CONFIG.BUCKET_ID, fileId: ACTIVE_DETAIL.fileId }); } catch (
+        _) {}
+      }
+      await databases.deleteDocument(CONFIG.DATABASE_ID, CONFIG.COLLECTION_RECORDS, ACTIVE_DETAIL.$id);
+      toast('Record deleted');
+      closeDetail();
+      await loadAllData();
+      renderAll();
+    } catch (err) {
+      toast('Could not delete record', 'err');
+    }
+  });
+
+  /* ---------------------------- admin: categories / statuses / settings ---------------------------- */
+  function renderAdminLists() {
+    $('cat-list').innerHTML = CATEGORIES.length ?
+      CATEGORIES.map(c => `
+        <div class="admin-row">
+          <span class="code">${esc(c.code)}</span>
+          <span class="label">${esc(c.label)}</span>
+          <button data-del-cat="${esc(c.$id)}" title="Delete"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg></button>
+        </div>`).join('') :
+      `<div class="hint">No categories yet.</div>`;
+
+    $('status-list').innerHTML = STATUSES.length ?
+      STATUSES.map(s => `
+        <div class="admin-row">
+          <span class="swatch" style="background:${esc(s.colorHex||'#64748B')}"></span>
+          <span class="label">${esc(s.name)}</span>
+          <label class="switch" title="Closed status (no overdue tracking)">
+            <input type="checkbox" data-terminal-toggle="${esc(s.$id)}" ${s.isTerminal?'checked':''}>
+            <span class="slider"></span>
+          </label>
+          <button data-del-status="${esc(s.$id)}" title="Delete"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg></button>
+        </div>`).join('') :
+      `<div class="hint">No statuses yet.</div>`;
+
+    $('cat-list').querySelectorAll('[data-del-cat]').forEach(b =>
+      b.addEventListener('click', () => deleteCategory(b.dataset.delCat))
+    );
+    $('status-list').querySelectorAll('[data-del-status]').forEach(b =>
+      b.addEventListener('click', () => deleteStatus(b.dataset.delStatus))
+    );
+    $('status-list').querySelectorAll('[data-terminal-toggle]').forEach(cb =>
+      cb.addEventListener('change', () => toggleTerminal(cb.dataset.terminalToggle, cb.checked))
+    );
+  }
+
+  $('cat-add-btn').addEventListener('click', async () => {
+    const code = $('cat-code-input').value.trim().toUpperCase();
+    const label = $('cat-label-input').value.trim();
+    if (!code || !label) return toast('Enter both a code and a label', 'err');
+    try {
+      await databases.createDocument(CONFIG.DATABASE_ID, CONFIG.COLLECTION_CATEGORIES, ID.unique(), {
+        code,
+        label,
+        sortOrder: CATEGORIES.length
+      });
+      $('cat-code-input').value = '';
+      $('cat-label-input').value = '';
+      await loadAllData();
+      renderAll();
+      toast('Category added');
+    } catch (e) { toast('Could not add category', 'err'); }
+  });
+
+  async function deleteCategory(id) {
+    if (!confirm('Delete this category? Existing records keep their code but it will no longer appear in the picker.'))
+      return;
+    try {
+      await databases.deleteDocument(CONFIG.DATABASE_ID, CONFIG.COLLECTION_CATEGORIES, id);
+      await loadAllData();
+      renderAll();
+    } catch (e) { toast('Could not delete', 'err'); }
+  }
+
+  $('status-add-btn').addEventListener('click', async () => {
+    const name = $('status-name-input').value.trim();
+    const colorHex = $('status-color-input').value;
+    if (!name) return toast('Enter a status name', 'err');
+    try {
+      await databases.createDocument(CONFIG.DATABASE_ID, CONFIG.COLLECTION_STATUSES, ID.unique(), {
+        name,
+        colorHex,
+        isTerminal: false,
+        sortOrder: STATUSES.length
+      });
+      $('status-name-input').value = '';
+      await loadAllData();
+      renderAll();
+      toast('Status added');
+    } catch (e) { toast('Could not add status', 'err'); }
+  });
+
+  async function deleteStatus(id) {
+    if (!confirm('Delete this status?')) return;
+    try {
+      await databases.deleteDocument(CONFIG.DATABASE_ID, CONFIG.COLLECTION_STATUSES, id);
+      await loadAllData();
+      renderAll();
+    } catch (e) { toast('Could not delete', 'err'); }
+  }
+
+  async function toggleTerminal(id, val) {
+    try {
+      await databases.updateDocument(CONFIG.DATABASE_ID, CONFIG.COLLECTION_STATUSES, id, { isTerminal: val });
+      await loadAllData();
+      renderAll();
+    } catch (e) { toast('Could not update', 'err'); }
+  }
+
+  $('overdue-save-btn').addEventListener('click', async () => {
+    const val = Number($('overdue-days-input').value) || 14;
+    try {
+      await databases.updateDocument(CONFIG.DATABASE_ID, CONFIG.COLLECTION_SETTINGS, 'global', {
+        defaultOverdueDays: val
+      });
+      SETTINGS.defaultOverdueDays = val;
+      renderRecordsTable();
+      toast('Overdue threshold saved');
+    } catch (e) { toast('Could not save', 'err'); }
+  });
+
+  $('seed-btn').addEventListener('click', async () => {
+    if (!confirm('Load the starter categories and statuses now?')) return;
+    const cats = [
+      ['PROP', 'Proposal'],
+      ['MOU', 'Memorandum of Understanding'],
+      ['LOI', 'Letter of Intent'],
+      ['CTR', 'Contract'],
+      ['INV', 'Invoice'],
+      ['REP', 'Report'],
+      ['LTR', 'Letter'],
+      ['MISC', 'Other']
+    ];
+    const stats = [
+      ['Pending Response', '#2D6CDF', false],
+      ['Responded', '#16A34A', true],
+      ['No Response Needed', '#64748B', true]
+    ];
+    try {
+      for (let i = 0; i < cats.length; i++) {
+        await databases.createDocument(CONFIG.DATABASE_ID, CONFIG.COLLECTION_CATEGORIES, ID.unique(), {
+          code: cats[i][0],
+          label: cats[i][1],
+          sortOrder: i
+        });
+      }
+      for (let i = 0; i < stats.length; i++) {
+        await databases.createDocument(CONFIG.DATABASE_ID, CONFIG.COLLECTION_STATUSES, ID.unique(), {
+          name: stats[i][0],
+          colorHex: stats[i][1],
+          isTerminal: stats[i][2],
+          sortOrder: i
+        });
+      }
+      try {
+        await databases.createDocument(CONFIG.DATABASE_ID, CONFIG.COLLECTION_SETTINGS, 'global', {
+          defaultOverdueDays: 14
+        });
+      } catch (_) {}
+      await loadAllData();
+      renderAll();
+      toast('Starter set loaded');
+    } catch (e) {
+      console.error(e);
+      toast('Could not load starter set — check the Admin card for details', 'err');
+    }
+  });
+
+  /* ---------------------------- init ---------------------------- */
+  (async function init() {
+    // Warn if running from file://
+    if (window.location.protocol === 'file:') {
+      console.warn('⚠️  DIRA: You are running from file:// – CORS will block Appwrite calls. Please serve from http:// (e.g. Live Server, Python http.server, or Netlify).');
+      alert('⚠️  You opened this page from file://. Appwrite requires a web server. Please use Live Server, Python http.server, or deploy to Netlify.');
+    }
+
+    const resumed = await tryResumeSession();
+    if (resumed) {
+      await boot();
+    }
+  })();
 </script>
 </body>
 </html>
